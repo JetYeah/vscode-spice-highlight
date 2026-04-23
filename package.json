@@ -3,8 +3,16 @@
   "displayName": "SPICE & Spectre Syntax Highlighting",
   "description": "Professional syntax highlighting for SPICE (HSPICE, LTspice, ngspice, PSpice) and Spectre circuit simulation netlists",
   "version": "1.2.0",
-  "publisher": "",
+  "publisher": "JetYeah",
   "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JetYeah/vscode-spice-highlight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JetYeah/vscode-spice-highlight/issues"
+  },
+  "homepage": "https://github.com/JetYeah/vscode-spice-highlight#readme",
   "engines": {
     "vscode": "^1.75.0"
   },
