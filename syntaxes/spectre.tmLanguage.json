@@ -1,0 +1,307 @@
+{
+  "scopeName": "source.spectre",
+  "name": "Spectre",
+  "fileTypes": [
+    "scs", "scsnet"
+  ],
+  "firstLineMatch": "(?i)^\\s*(simulator\\s+lang\\s*=\\s*\"?spectre|//.*spectre)",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#simulator-lang" },
+    { "include": "#model-definition" },
+    { "include": "#subckt-definition" },
+    { "include": "#ends-statement" },
+    { "include": "#analysis-statements" },
+    { "include": "#save-statement" },
+    { "include": "#statistics-block" },
+    { "include": "#control-statements" },
+    { "include": "#instance-statements" },
+    { "include": "#bus-node-names" },
+    { "include": "#expressions" },
+    { "include": "#numeric-literals" },
+    { "include": "#inline-parameters" }
+  ],
+  "repository": {
+
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.spectre",
+          "begin": "//",
+          "end": "$",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.spectre" }
+          }
+        },
+        {
+          "name": "comment.block.spectre",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.begin.spectre" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.end.spectre" }
+          }
+        }
+      ]
+    },
+
+    "simulator-lang": {
+      "name": "meta.directive.simulator-lang.spectre",
+      "match": "^\\s*(simulator)\\s+(lang)\\s*=\\s*\"?(spice|spectre)\"?",
+      "captures": {
+        "1": { "name": "keyword.other.simulator.spectre" },
+        "2": { "name": "keyword.other.lang.spectre" },
+        "3": { "name": "constant.language.simulator-lang.spectre" }
+      }
+    },
+
+    "model-definition": {
+      "name": "meta.model.spectre",
+      "match": "^\\s*(model)\\s+([a-zA-Z_]\\w*)\\s+([a-zA-Z_]\\w*)",
+      "captures": {
+        "1": { "name": "keyword.control.model.spectre" },
+        "2": { "name": "entity.name.type.model.spectre" },
+        "3": { "name": "storage.type.model.spectre" }
+      }
+    },
+
+    "subckt-definition": {
+      "patterns": [
+        {
+          "name": "meta.subckt.ports.spectre",
+          "begin": "^\\s*(subckt)\\s+([a-zA-Z_]\\w*)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.structure.spectre" },
+            "2": { "name": "entity.name.type.subckt.spectre" },
+            "3": { "name": "punctuation.section.parens.begin.spectre" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.parens.end.spectre" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "name": "variable.other.port.spectre",
+              "match": "[a-zA-Z_][^\\s)]*"
+            }
+          ]
+        },
+        {
+          "name": "meta.subckt.spectre",
+          "match": "^\\s*(subckt)\\s+([a-zA-Z_]\\w*)",
+          "captures": {
+            "1": { "name": "keyword.control.structure.spectre" },
+            "2": { "name": "entity.name.type.subckt.spectre" }
+          }
+        }
+      ]
+    },
+
+    "ends-statement": {
+      "name": "meta.ends.spectre",
+      "match": "^\\s*(ends)\\b(?:\\s+([a-zA-Z_]\\w*))?",
+      "captures": {
+        "1": { "name": "keyword.control.structure.spectre" },
+        "2": { "name": "entity.name.type.subckt.spectre" }
+      }
+    },
+
+    "analysis-statements": {
+      "name": "meta.analysis.spectre",
+      "match": "^\\s*([a-zA-Z]\\w*)\\s+(ac|dc|tran|noise|sp|stb|envlp|pz|sw|monte|sensitivity|pss|pnoise|qpss|stp|xf|hb)\\b",
+      "captures": {
+        "1": { "name": "entity.name.analysis.spectre" },
+        "2": { "name": "keyword.control.analysis.spectre" }
+      }
+    },
+
+    "save-statement": {
+      "name": "meta.save.spectre",
+      "match": "^\\s*(save)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.save.spectre" }
+      }
+    },
+
+    "statistics-block": {
+      "name": "meta.statistics.spectre",
+      "begin": "^\\s*(statistics)\\s*\\{",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.statistics.spectre" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.block.end.spectre" }
+      },
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "name": "keyword.control.correlate.spectre",
+          "match": "\\b(correlate)\\b"
+        },
+        {
+          "name": "keyword.control.mismatch.spectre",
+          "match": "\\b(mismatch|process)\\b"
+        },
+        { "include": "#inline-parameters" },
+        { "include": "#numeric-literals" }
+      ]
+    },
+
+    "control-statements": {
+      "patterns": [
+        {
+          "name": "keyword.control.parameters.spectre",
+          "match": "^\\s*(parameters)\\b"
+        },
+        {
+          "name": "keyword.control.ic.spectre",
+          "match": "^\\s*(ic)\\b"
+        },
+        {
+          "name": "keyword.control.alter.spectre",
+          "match": "^\\s*(alter)\\b"
+        },
+        {
+          "name": "keyword.control.assert.spectre",
+          "match": "^\\s*(assert)\\b"
+        },
+        {
+          "name": "keyword.control.info.spectre",
+          "match": "^\\s*(info)\\b"
+        },
+        {
+          "name": "keyword.control.check.spectre",
+          "match": "^\\s*(check)\\b"
+        },
+        {
+          "name": "keyword.control.set.spectre",
+          "match": "^\\s*(set)\\b"
+        },
+        {
+          "name": "keyword.control.global.spectre",
+          "match": "^\\s*(global)\\b"
+        },
+        {
+          "name": "keyword.control.include.spectre",
+          "match": "^\\s*(include)\\b"
+        },
+        {
+          "name": "keyword.control.bind.spectre",
+          "match": "^\\s*(bind)\\b"
+        },
+        {
+          "name": "keyword.control.creatend.spectre",
+          "match": "^\\s*(creatend)\\b"
+        }
+      ]
+    },
+
+    "instance-statements": {
+      "patterns": [
+        {
+          "name": "meta.instance.detail.spectre",
+          "begin": "^\\s*([a-zA-Z][^\\s(]*)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "entity.name.function.instance.spectre" },
+            "2": { "name": "punctuation.section.parens.begin.spectre" }
+          },
+          "end": "(\\))(?:\\s+([a-zA-Z_][a-zA-Z0-9_.]*)(?!=))?",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.parens.end.spectre" },
+            "2": { "name": "support.class.master.spectre" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "name": "variable.other.node.spectre",
+              "match": "[a-zA-Z_][^\\s)]*"
+            }
+          ]
+        },
+        {
+          "name": "meta.instance.spectre",
+          "match": "^\\s*([a-zA-Z][^\\s(]*)\\s*(\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.instance.spectre" },
+            "2": { "name": "punctuation.section.parens.begin.spectre" }
+          }
+        }
+      ]
+    },
+
+    "bus-node-names": {
+      "name": "variable.other.node.bus.spectre",
+      "match": "[a-zA-Z_][^\\s=<>\\[\\]]*[<>\\[\\]][^\\s=]*"
+    },
+
+    "expressions": {
+      "patterns": [
+        {
+          "name": "meta.expression.braces.spectre",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.spectre" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.spectre" }
+          },
+          "contentName": "meta.embedded.expression.spectre",
+          "patterns": [
+            { "include": "#expression-functions" },
+            { "include": "#expression-operators" },
+            { "include": "#numeric-literals" }
+          ]
+        },
+        {
+          "name": "string.quoted.double.spectre",
+          "begin": "\"",
+          "end": "\""
+        }
+      ]
+    },
+
+    "expression-functions": {
+      "name": "support.function.math.spectre",
+      "match": "\\b(abs|acos|asin|atan2?|cosh?|sinh?|tanh?|sqrt|exp|log|ln|log10|min|max|pow|pwr|sgn|sign|floor|ceil|round|int|db|hypot)\\b(?=\\s*\\()"
+    },
+
+    "expression-operators": {
+      "name": "keyword.operator.spectre",
+      "match": "(\\*\\*|<=|>=|==|!=|&&|\\|\\||[+\\-*/^%&|~!?:<>=])"
+    },
+
+    "numeric-literals": {
+      "patterns": [
+        {
+          "name": "constant.numeric.scale-factor.spectre",
+          "match": "(?<![a-zA-Z_])([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*(Meg|T|G|K|M|k|u|m|n|p|f)(?![a-zA-Z0-9_])",
+          "captures": {
+            "1": { "name": "constant.numeric.spectre" },
+            "2": { "name": "constant.numeric.scale-factor.spectre" }
+          }
+        },
+        {
+          "name": "constant.numeric.scientific.spectre",
+          "match": "(?<![a-zA-Z_])([+-]?(?:\\d+\\.?\\d*|\\.\\d+)[eE][+-]?\\d+)(?![a-zA-Z0-9_])"
+        },
+        {
+          "name": "constant.numeric.spectre",
+          "match": "(?<![a-zA-Z_])([+-]?(?:\\d+\\.\\d*|\\.\\d+))(?![a-zA-Z0-9_])"
+        }
+      ]
+    },
+
+    "inline-parameters": {
+      "match": "\\b([a-zA-Z_]\\w*)\\s*(=)",
+      "captures": {
+        "1": { "name": "variable.parameter.spectre" },
+        "2": { "name": "keyword.operator.assignment.spectre" }
+      }
+    }
+  }
+}

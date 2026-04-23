@@ -1,0 +1,550 @@
+{
+  "scopeName": "source.spice",
+  "name": "SPICE",
+  "fileTypes": [
+    "sp", "spi", "hsp", "cir", "spice", "spc", "ckt", "net",
+    "inc", "al", "cdl", "mdl", "sub", "lib", "mod"
+  ],
+  "firstLineMatch": "(?i)^\\s*(\\*[^+]|\\.title\\b|simulator\\s+lang\\s*=\\s*\"?spice)",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#continuation-line" },
+    { "include": "#dot-statements" },
+    { "include": "#device-instances" },
+    { "include": "#source-waveforms" },
+    { "include": "#expressions" },
+    { "include": "#output-variables" },
+    { "include": "#numeric-literals" },
+    { "include": "#node-names" },
+    { "include": "#inline-parameters" }
+  ],
+  "repository": {
+
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.asterisk.spice",
+          "match": "^\\*.*$"
+        },
+        {
+          "name": "comment.block.spice",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.begin.spice" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.end.spice" }
+          }
+        },
+        {
+          "name": "comment.line.dollar.spice",
+          "begin": "\\$",
+          "end": "$",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.dollar.spice" }
+          }
+        },
+        {
+          "name": "comment.line.semicolon.spice",
+          "begin": ";",
+          "end": "$",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.semicolon.spice" }
+          }
+        }
+      ]
+    },
+
+    "continuation-line": {
+      "name": "punctuation.separator.continuation.spice",
+      "match": "^\\s*\\+"
+    },
+
+    "dot-statements": {
+      "patterns": [
+        { "include": "#dot-analysis" },
+        { "include": "#dot-output" },
+        { "include": "#dot-structure" },
+        { "include": "#dot-hspice" },
+        { "include": "#dot-ltspice" },
+        { "include": "#dot-ngspice" },
+        { "include": "#dot-simulator-lang" },
+        { "include": "#dot-general" },
+        { "include": "#dot-end" }
+      ]
+    },
+
+    "dot-analysis": {
+      "name": "meta.directive.analysis.spice",
+      "match": "^\\s*(\\.)(?i)(ac|dc|tran|op|noise|disto|pz|sens|tf|four)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.directive.spice" },
+        "2": { "name": "keyword.control.analysis.spice" }
+      }
+    },
+
+    "dot-output": {
+      "name": "meta.directive.output.spice",
+      "match": "^\\s*(\\.)(?i)(print|plot|probe|graph|options?)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.directive.spice" },
+        "2": { "name": "keyword.control.output.spice" }
+      }
+    },
+
+    "dot-structure": {
+      "patterns": [
+        {
+          "name": "meta.directive.subckt.spice",
+          "match": "^\\s*(\\.)(?i)(subckt)\\s+([a-zA-Z_]\\w*)",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" },
+            "3": { "name": "entity.name.type.subckt.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.ends.spice",
+          "match": "^\\s*(\\.)(?i)(ends)\\b(?:\\s+([a-zA-Z_]\\w*))?",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" },
+            "3": { "name": "entity.name.type.subckt.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.model.spice",
+          "match": "^\\s*(\\.)(?i)(model)\\s+([a-zA-Z_]\\w*)\\s+(?i)(d|npn|pnp|njf|pjf|nmos|pmos|nmf|pmf|r|c|sw|csw|ltra|urc|core|res|cap|ind|dio|bjt|mos|jfet)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" },
+            "3": { "name": "entity.name.type.model.spice" },
+            "4": { "name": "storage.type.model.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.include.spice",
+          "match": "^\\s*(\\.)(?i)(include|inc)\\b(.*)$",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" },
+            "3": {
+              "name": "string.unquoted.path.spice",
+              "patterns": [
+                {
+                  "name": "string.quoted.single.path.spice",
+                  "begin": "'",
+                  "end": "'"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "meta.directive.lib.spice",
+          "begin": "^\\s*(\\.)(?i)(lib)\\b",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "name": "string.quoted.single.path.spice",
+              "begin": "'",
+              "end": "'"
+            },
+            {
+              "name": "string.quoted.double.path.spice",
+              "begin": "\"",
+              "end": "\""
+            },
+            {
+              "name": "entity.name.section.spice",
+              "match": "\\b[a-zA-Z_]\\w*\\b"
+            }
+          ]
+        },
+        {
+          "name": "meta.directive.endl.spice",
+          "match": "^\\s*(\\.)(?i)(endl)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.param.spice",
+          "match": "^\\s*(\\.)(?i)(param)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.global.spice",
+          "match": "^\\s*(\\.)(?i)(global)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.structure.spice" }
+          }
+        }
+      ]
+    },
+
+    "dot-hspice": {
+      "patterns": [
+        {
+          "name": "meta.directive.measure.spice",
+          "match": "^\\s*(\\.)(?i)(meas(?:ure)?)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.alter.spice",
+          "match": "^\\s*(\\.)(?i)(alter)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.endalter.spice",
+          "match": "^\\s*(\\.)(?i)(endalter)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.data.spice",
+          "match": "^\\s*(\\.)(?i)(data)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.enddata.spice",
+          "match": "^\\s*(\\.)(?i)(enddata)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.temp.spice",
+          "match": "^\\s*(\\.)(?i)(temp)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.fft.spice",
+          "match": "^\\s*(\\.)(?i)(fft)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.net.spice",
+          "match": "^\\s*(\\.)(?i)(net)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.sample.spice",
+          "match": "^\\s*(\\.)(?i)(sample)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.biaschk.spice",
+          "match": "^\\s*(\\.)(?i)(biaschk)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.dellet.spice",
+          "match": "^\\s*(\\.)(?i)(del(?:et|let))\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.protect.spice",
+          "match": "^\\s*(\\.)(?i)(protect|unprotect)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.hspice.spice" }
+          }
+        },
+        {
+          "name": "keyword.control.measure.spice",
+          "match": "\\b(?i)(trig(?:ger)?|targ(?:et)?|rise|fall|cross|goal|weight|last|from|to|at|td|delay|off|on|min|max|avg|rms|pp|integ|integ2|deriv|error|find|when|param)\\b"
+        }
+      ]
+    },
+
+    "dot-ltspice": {
+      "patterns": [
+        {
+          "name": "meta.directive.step.spice",
+          "match": "^\\s*(\\.)(?i)(step)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.ltspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.backanno.spice",
+          "match": "^\\s*(\\.)(?i)(backanno|frontanno)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.ltspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.savebias.spice",
+          "match": "^\\s*(\\.)(?i)(savebias|loadbias)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.ltspice.spice" }
+          }
+        },
+        {
+          "name": "meta.directive.wave.spice",
+          "match": "^\\s*(\\.)(?i)(wave)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.ltspice.spice" }
+          }
+        }
+      ]
+    },
+
+    "dot-ngspice": {
+      "patterns": [
+        {
+          "name": "meta.directive.control.spice",
+          "begin": "^\\s*(\\.)(?i)(control)\\b",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.ngspice.spice" }
+          },
+          "end": "^\\s*(\\.)(?i)(endc)\\b",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.ngspice.spice" }
+          },
+          "contentName": "meta.control-block.spice",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#ngspice-control-commands" }
+          ]
+        }
+      ]
+    },
+
+    "ngspice-control-commands": {
+      "patterns": [
+        {
+          "name": "keyword.control.ngspice-command.spice",
+          "match": "\\b(?i)(ac|alter|append|autoload|bg_run|blt_run|break|cd|circbyline|codemodel|compose|copy|dc|define|delete|destroy|diff|display|echo|edit|else|end|fft|fourier|getcwd|goto|hardcopy|help|iplot|let|linearize|listing|load|mcd|measure|menu|mesh|modify|move|name|next|noise|noplot|op|option|plot|prepre|print|printf|printname|printtol|quit|redef|rehash|remcirc|remove|repeat|reset|reshell|resume|rotate|rusage|save|send|set|setcs|setcirc|setplot|setsca|shift|show|showmod|sort|source|spec|status|step|stop|strcmp|substrate|suspend|system|tf|title|tran|transpose|unalias|unlet|unset|version|where|write)\\b"
+        }
+      ]
+    },
+
+    "dot-simulator-lang": {
+      "name": "meta.directive.simulator-lang.spice",
+      "match": "^\\s*(?i)(simulator)\\s+(?i)(lang)\\s*=\\s*\"?((?i)spice|(?i)spectre)\"?",
+      "captures": {
+        "1": { "name": "keyword.other.simulator.spice" },
+        "2": { "name": "keyword.other.lang.spice" },
+        "3": { "name": "constant.language.simulator-lang.spice" }
+      }
+    },
+
+    "dot-general": {
+      "patterns": [
+        {
+          "name": "meta.directive.general.spice",
+          "match": "^\\s*(\\.)(?i)(ic|nodeset|save|width|func|endif|else|title|protect|unprotect)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.directive.spice" },
+            "2": { "name": "keyword.control.spice" }
+          }
+        }
+      ]
+    },
+
+    "dot-end": {
+      "name": "meta.directive.end.spice",
+      "match": "^\\s*(\\.)(?i)(end)\\s*$",
+      "captures": {
+        "1": { "name": "punctuation.definition.directive.spice" },
+        "2": { "name": "keyword.control.end.spice" }
+      }
+    },
+
+    "device-instances": {
+      "patterns": [
+        {
+          "name": "meta.device.subckt-instance.spice",
+          "match": "^\\s*(?i)([ax][a-zA-Z0-9_.:$<>@]*)\\b",
+          "captures": {
+            "1": { "name": "entity.name.function.subckt-instance.spice" }
+          }
+        },
+        {
+          "name": "meta.device.source.spice",
+          "match": "^\\s*(?i)([befghi][a-zA-Z0-9_.:$<>@]*)\\b",
+          "captures": {
+            "1": { "name": "entity.name.function.source.spice" }
+          }
+        },
+        {
+          "name": "meta.device.passive-active.spice",
+          "match": "^\\s*(?i)([cdjklmoqrstuwzn][a-zA-Z0-9_.:$<>@]*)\\b",
+          "captures": {
+            "1": { "name": "entity.name.function.device.spice" }
+          }
+        }
+      ]
+    },
+
+    "source-waveforms": {
+      "patterns": [
+        {
+          "name": "meta.waveform.spice",
+          "match": "\\b(?i)(pulse|sin|exp|pwl|sffm|am)\\s*(\\()",
+          "captures": {
+            "1": { "name": "support.function.waveform.spice" },
+            "2": { "name": "punctuation.section.parens.begin.spice" }
+          }
+        },
+        {
+          "name": "support.function.source-param.spice",
+          "match": "(?<=[a-zA-Z0-9_.]\\s)(?i)(dc|ac)\\b",
+          "captures": {
+            "1": { "name": "support.function.source-param.spice" }
+          }
+        }
+      ]
+    },
+
+    "expressions": {
+      "patterns": [
+        {
+          "name": "meta.expression.single-quoted.spice",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.expression.begin.spice" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.expression.end.spice" }
+          },
+          "contentName": "string.interpolated.spice",
+          "patterns": [
+            { "include": "#expression-functions" },
+            { "include": "#expression-operators" },
+            { "include": "#numeric-literals" },
+            { "include": "#inline-parameters" }
+          ]
+        },
+        {
+          "name": "meta.expression.braces.spice",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.spice" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.spice" }
+          },
+          "contentName": "meta.embedded.expression.spice",
+          "patterns": [
+            { "include": "#expression-functions" },
+            { "include": "#expression-operators" },
+            { "include": "#numeric-literals" },
+            { "include": "#inline-parameters" }
+          ]
+        }
+      ]
+    },
+
+    "expression-functions": {
+      "name": "support.function.math.spice",
+      "match": "\\b(?i)(abs|acos|asin|atan2?|cosh?|sinh?|tanh?|sqrt|exp|log10?|ln|min|max|pow(?:er)?|pwr|sgn|sign|floor|ceil|round|int|db|length|sum|avg|rms|deriv|integ|hypot|pwr)\\b(?=\\s*\\()"
+    },
+
+    "expression-operators": {
+      "name": "keyword.operator.spice",
+      "match": "(\\*\\*|<=|>=|==|!=|&&|\\|\\||[+\\-*/^%&|~!?:<>=])"
+    },
+
+    "output-variables": {
+      "name": "meta.output-variable.spice",
+      "match": "\\b(?i)(v(db|m|p|r|i|pp|avg|rms|min|max)?|i(m|r|i|p)?|p(avg|rms|min|max)?)\\s*(\\()",
+      "captures": {
+        "1": { "name": "support.function.output-variable.spice" },
+        "4": { "name": "punctuation.section.parens.begin.spice" }
+      }
+    },
+
+    "numeric-literals": {
+      "patterns": [
+        {
+          "name": "constant.numeric.scale-factor.spice",
+          "match": "(?<![a-zA-Z_])([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*(?i)(t|g|meg|k|mil|m|u|n|p|f)(?![a-zA-Z0-9_])",
+          "captures": {
+            "1": { "name": "constant.numeric.spice" },
+            "2": { "name": "constant.numeric.scale-factor.spice" }
+          }
+        },
+        {
+          "name": "constant.numeric.scientific.spice",
+          "match": "(?<![a-zA-Z_])([+-]?(?:\\d+\\.?\\d*|\\.\\d+)[eE][+-]?\\d+)(?![a-zA-Z0-9_])"
+        },
+        {
+          "name": "constant.numeric.spice",
+          "match": "(?<![a-zA-Z_])([+-]?(?:\\d+\\.\\d*|\\.\\d+))(?![a-zA-Z0-9_])"
+        }
+      ]
+    },
+
+    "node-names": {
+      "patterns": [
+        {
+          "name": "variable.language.global-node.spice",
+          "match": "\\b(?i)(gnd|vdd|vss|vcc|vdde|vsse)\\b"
+        },
+        {
+          "name": "variable.other.node.bus.spice",
+          "match": "[a-zA-Z_][^\\s=<>\\[\\]]*[<>\\[\\]][^\\s=]*"
+        }
+      ]
+    },
+
+    "inline-parameters": {
+      "match": "\\b([a-zA-Z_]\\w*)\\s*(=)",
+      "captures": {
+        "1": { "name": "variable.parameter.spice" },
+        "2": { "name": "keyword.operator.assignment.spice" }
+      }
+    }
+  }
+}

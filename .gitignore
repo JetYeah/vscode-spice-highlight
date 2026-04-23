@@ -1,0 +1,13 @@
+# Build output
+*.vsix
+
+# VS Code
+.vscode/
+.vscode-test/
+
+# Spec workflow
+.spec-workflow/
+
+# OS files
+.DS_Store
+Thumbs.db

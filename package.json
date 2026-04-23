@@ -1,0 +1,122 @@
+{
+  "name": "spice-highlight",
+  "displayName": "SPICE & Spectre Syntax Highlighting",
+  "description": "Professional syntax highlighting for SPICE (HSPICE, LTspice, ngspice, PSpice) and Spectre circuit simulation netlists",
+  "version": "1.2.0",
+  "publisher": "",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Themes"
+  ],
+  "keywords": [
+    "spice",
+    "hspice",
+    "spectre",
+    "ltspice",
+    "ngspice",
+    "pspice",
+    "circuit",
+    "simulation",
+    "eda",
+    "ic-design",
+    "netlist"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "spice",
+        "aliases": [
+          "SPICE",
+          "spice",
+          "HSPICE",
+          "LTspice",
+          "ngspice",
+          "PSpice"
+        ],
+        "extensions": [
+          ".sp",
+          ".spi",
+          ".hsp",
+          ".cir",
+          ".spice",
+          ".spc",
+          ".ckt",
+          ".net",
+          ".inc",
+          ".al",
+          ".cdl",
+          ".mdl",
+          ".sub"
+        ],
+        "firstLine": "(?i)^\\s*(\\*[^+]|\\.title\\b|simulator\\s+lang\\s*=\\s*\"?spice)",
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "spice-lib",
+        "aliases": [
+          "SPICE Library"
+        ],
+        "extensions": [
+          ".lib",
+          ".mod"
+        ],
+        "firstLine": "(?i)^\\s*(\\*|\\.lib\\b|\\.model\\b)",
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "spectre",
+        "aliases": [
+          "Spectre",
+          "spectre"
+        ],
+        "extensions": [
+          ".scs",
+          ".scsnet"
+        ],
+        "firstLine": "(?i)^\\s*(simulator\\s+lang\\s*=\\s*\"?spectre|//.*spectre)",
+        "configuration": "./language-configuration.spectre.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "spice",
+        "scopeName": "source.spice",
+        "path": "./syntaxes/spice.tmLanguage.json"
+      },
+      {
+        "language": "spice-lib",
+        "scopeName": "source.spice",
+        "path": "./syntaxes/spice.tmLanguage.json"
+      },
+      {
+        "language": "spectre",
+        "scopeName": "source.spectre",
+        "path": "./syntaxes/spectre.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "SPICE Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/spice-dark-color-theme.json"
+      },
+      {
+        "label": "SPICE Ocean",
+        "uiTheme": "vs-dark",
+        "path": "./themes/spice-ocean-color-theme.json"
+      },
+      {
+        "label": "SPICE Light",
+        "uiTheme": "vs",
+        "path": "./themes/spice-light-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "echo 'No compilation needed'"
+  }
+}

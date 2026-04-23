@@ -1,0 +1,129 @@
+{
+  "name": "SPICE Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1e1e2e",
+    "editor.foreground": "#cdd6f4",
+    "editor.lineHighlightBackground": "#313244",
+    "editor.selectionBackground": "#45475a",
+    "editorCursor.foreground": "#f5e0dc",
+    "editorIndentGuide.background": "#45475a",
+    "editorLineNumber.foreground": "#6c7086",
+    "editorLineNumber.activeForeground": "#cdd6f4",
+    "editor.selectionHighlightBackground": "#45475a50",
+    "editorBracketMatch.background": "#45475a",
+    "editorBracketMatch.border": "#89b4fa"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": ["comment", "comment.line.asterisk.spice", "comment.line.dollar.spice", "comment.line.semicolon.spice", "comment.line.double-slash.spectre", "comment.block.spice", "comment.block.spectre"],
+      "settings": { "foreground": "#6c7086", "fontStyle": "italic" }
+    },
+    {
+      "name": "Directives / Keywords",
+      "scope": ["keyword.control", "keyword.control.analysis.spice", "keyword.control.output.spice", "keyword.control.structure.spice", "keyword.control.spice", "keyword.control.end.spice", "keyword.control.model.spectre", "keyword.control.structure.spectre", "keyword.control.save.spectre", "keyword.control.analysis.spectre", "keyword.control.statistics.spectre", "keyword.control.correlate.spectre", "keyword.control.parameters.spectre", "keyword.control.ic.spectre", "keyword.control.alter.spectre", "keyword.control.assert.spectre", "keyword.control.info.spectre", "keyword.control.check.spectre", "keyword.control.set.spectre", "keyword.control.global.spectre", "keyword.control.include.spectre", "keyword.control.bind.spectre", "keyword.control.creatend.spectre", "keyword.control.ngspice.spice", "keyword.control.ngspice-command.spice"],
+      "settings": { "foreground": "#89b4fa", "fontStyle": "" }
+    },
+    {
+      "name": "HSPICE Directives",
+      "scope": ["keyword.control.hspice.spice"],
+      "settings": { "foreground": "#cba6f7" }
+    },
+    {
+      "name": "LTspice Directives",
+      "scope": ["keyword.control.ltspice.spice"],
+      "settings": { "foreground": "#f5c2e7" }
+    },
+    {
+      "name": "Measure Keywords",
+      "scope": ["keyword.control.measure.spice"],
+      "settings": { "foreground": "#fab387" }
+    },
+    {
+      "name": "Instance Names",
+      "scope": ["entity.name.function.instance.spectre", "entity.name.function.device.spice", "entity.name.function.source.spice", "entity.name.function.subckt-instance.spice"],
+      "settings": { "foreground": "#f5c2e7", "fontStyle": "bold" }
+    },
+    {
+      "name": "Master / Model Names",
+      "scope": ["support.class.master.spectre"],
+      "settings": { "foreground": "#cba6f7", "fontStyle": "" }
+    },
+    {
+      "name": "Node Names",
+      "scope": ["variable.other.node.spectre"],
+      "settings": { "foreground": "#94e2d5" }
+    },
+    {
+      "name": "Port Names",
+      "scope": ["variable.other.port.spectre"],
+      "settings": { "foreground": "#a6e3a1", "fontStyle": "underline" }
+    },
+    {
+      "name": "Subckt / Model Definitions",
+      "scope": ["entity.name.type.subckt.spice", "entity.name.type.subckt.spectre", "entity.name.type.model.spice", "entity.name.type.model.spectre", "entity.name.analysis.spectre", "entity.name.section.spice"],
+      "settings": { "foreground": "#f9e2af", "fontStyle": "" }
+    },
+    {
+      "name": "Model Types",
+      "scope": ["storage.type.model.spice", "storage.type.model.spectre"],
+      "settings": { "foreground": "#fab387" }
+    },
+    {
+      "name": "Waveform Functions",
+      "scope": ["support.function.waveform.spice"],
+      "settings": { "foreground": "#f38ba8" }
+    },
+    {
+      "name": "Math Functions",
+      "scope": ["support.function.math.spice", "support.function.math.spectre"],
+      "settings": { "foreground": "#89dceb" }
+    },
+    {
+      "name": "Output Variables",
+      "scope": ["support.function.output-variable.spice", "support.function.source-param.spice"],
+      "settings": { "foreground": "#eba0ac" }
+    },
+    {
+      "name": "Numbers",
+      "scope": ["constant.numeric.spice", "constant.numeric.spectre", "constant.numeric.scientific.spice", "constant.numeric.scientific.spectre", "constant.numeric.integer.spice"],
+      "settings": { "foreground": "#fab387" }
+    },
+    {
+      "name": "Scale Factors",
+      "scope": ["constant.numeric.scale-factor.spice", "constant.numeric.scale-factor.spectre"],
+      "settings": { "foreground": "#f9e2af", "fontStyle": "bold" }
+    },
+    {
+      "name": "Strings / Expressions",
+      "scope": ["string.interpolated.spice", "string.unquoted.path.spice", "string.quoted.single.path.spice", "string.quoted.double.path.spice", "string.quoted.double.spectre"],
+      "settings": { "foreground": "#a6e3a1" }
+    },
+    {
+      "name": "Parameters",
+      "scope": ["variable.parameter.spice", "variable.parameter.spectre"],
+      "settings": { "foreground": "#89dceb" }
+    },
+    {
+      "name": "Global Nodes",
+      "scope": ["variable.language.global-node.spice"],
+      "settings": { "foreground": "#f38ba8", "fontStyle": "bold" }
+    },
+    {
+      "name": "Operators",
+      "scope": ["keyword.operator.spice", "keyword.operator.spectre", "keyword.operator.assignment.spice", "keyword.operator.assignment.spectre"],
+      "settings": { "foreground": "#89b4fa" }
+    },
+    {
+      "name": "Continuation",
+      "scope": ["punctuation.separator.continuation.spice"],
+      "settings": { "foreground": "#f9e2af", "fontStyle": "bold" }
+    },
+    {
+      "name": "Simulator Lang",
+      "scope": ["keyword.other.simulator.spectre", "keyword.other.simulator.spice", "keyword.other.lang.spectre", "keyword.other.lang.spice", "constant.language.simulator-lang.spectre", "constant.language.simulator-lang.spice"],
+      "settings": { "foreground": "#cba6f7" }
+    }
+  ]
+}
